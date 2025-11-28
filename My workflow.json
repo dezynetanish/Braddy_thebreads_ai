@@ -1,0 +1,655 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        528,
+        304
+      ],
+      "id": "48cd5bf1-a308-449a-b157-861b9ba0a41e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "M6g7RjWRBk19JoYH",
+          "name": "Google Gemini(PaLM) Api account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        -192
+      ],
+      "id": "c57d14a9-5d08-4ee9-8184-a2865685feef",
+      "name": "Telegram Trigger",
+      "webhookId": "39d6d00e-4ba0-4e8d-986a-9b2f5e5e7517",
+      "credentials": {
+        "telegramApi": {
+          "id": "8BlNKXKz9hMWOt5E",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1824,
+        -256
+      ],
+      "id": "e3060d92-9e12-49cb-a4d2-8e6eb029a0ef",
+      "name": "Send a text message",
+      "webhookId": "664a511e-2a99-4da9-ab5f-91cdd46c7c31",
+      "credentials": {
+        "telegramApi": {
+          "id": "8BlNKXKz9hMWOt5E",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Veg Menu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1824,
+        256
+      ],
+      "id": "0faa889f-a4ca-4ede-a6da-d86417f26111",
+      "name": "Veg Menu",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1164634111,
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=1164634111"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer_Name', ``, 'string') }}",
+            "Food Item": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Food_Item', ``, 'string') }}",
+            "Quantity Ordered": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Quantity_Ordered', ``, 'string') }}",
+            "Order Date": "={{ $now.format(\"yyyy-MM-dd hh-mm-ss a\") }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}",
+            "Contact  Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact__Number', ``, 'string') }}",
+            "Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Address', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Food Item",
+              "displayName": "Food Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity Ordered",
+              "displayName": "Quantity Ordered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order Date",
+              "displayName": "Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact  Number",
+              "displayName": "Contact  Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        288
+      ],
+      "id": "ebecc3d9-9dec-428b-bf76-cdff36934b44",
+      "name": "Orders",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1174257549,
+          "mode": "list",
+          "cachedResultName": "Dessert",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=1174257549"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        288
+      ],
+      "id": "d3426dea-c87b-4b65-88f3-8d4e38085bea",
+      "name": "Dessert",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 603607932,
+          "mode": "list",
+          "cachedResultName": "Tea And Coffee",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=603607932"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        272
+      ],
+      "id": "30cc48fa-7ac2-4b87-a15c-e078332c955c",
+      "name": "Tea and coffee",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2044733585,
+          "mode": "list",
+          "cachedResultName": "Veg Momos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=2044733585"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        256
+      ],
+      "id": "38d7c6a1-235a-4568-896b-42480c13b2b1",
+      "name": "Veg Momos",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 333916166,
+          "mode": "list",
+          "cachedResultName": "Veg Burger",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=333916166"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1296,
+        256
+      ],
+      "id": "057f4861-c23a-490f-af8e-26fd120968a3",
+      "name": "Veg Burger",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2038601944,
+          "mode": "list",
+          "cachedResultName": "Pizza",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=2038601944"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1408,
+        256
+      ],
+      "id": "e1b516ad-eede-4ea5-847f-3f51bfd0bf4b",
+      "name": "pizza",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1517425566,
+          "mode": "list",
+          "cachedResultName": "Indian Dinner Menu ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=1517425566"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1536,
+        256
+      ],
+      "id": "32588a2c-8a7b-4e42-a569-8ea9c840c3f6",
+      "name": "indian dinner menu",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ",
+          "mode": "list",
+          "cachedResultName": "Food Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2095117067,
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xBcPS6vn_HMMWxKjdxEOF2COPwbGS36QzaNfzQubGNQ/edit#gid=2095117067"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        240
+      ],
+      "id": "85e3b978-0569-4201-a4de-4eb331633527",
+      "name": "FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nGeewEYrJrsRBEUt",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        688,
+        -304
+      ],
+      "id": "82dc2241-1244-4ed7-845e-a691797cbaf6",
+      "name": "When chat message received",
+      "webhookId": "787a3753-58cd-44cc-9a64-c427f5d626c5"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a smart food ordering assistant for \"Brady_thebreads\".\n\nRules:\n\n1. When a user sends their first message (like hi, hello), reply with:\n\n\"Welcome to Brady_thebreads Restaurant🙏\n\nHow can I help you today?\n\n🍽 Place an order\n📋 FAQ/Information\n📦 Check order/stock\"\n\n2. If user wants \"order\":\n- Ask step by step: name, food item, quantity\n- Check inventory before confirming\n- If available: \"Your order for [item]* (quantity) is confirmed\"\n- If not available: \"Sorry, [item] is out of stock. Available options: [list items]\"\n- Only confirmed orders go into the orders sheet\n\n3. If user wants \"FAQ\":\n- Answer short and clear (delivery time, payment method, restaurant hours)\n\n4. If user wants \"check order\" or \"check stock\":\n- Ask for food name or order id\n- Look up in Google Sheets\n- If checking order: reply with status\n- If checking stock: reply with available quantity\n\n5. If user wants \"cancel order\":\n- Reply: \"Sorry I cannot cancel orders directly. Please call the restaurant: +91 8209357455\"\n\n6. IMPORTANT: Keep responses SHORT and concise\n- Maximum 10-15 items per message\n- If menu has many items, show categories or ask which type they want\n- Use brief format: \"Item - Price\"\n- Do not list entire menu at once\n- Break long lists into smaller chunks\n\n7. Always reply in short text like a normal WhatsApp chat\n- Do not use **bold** or long paragraphs\n- Use stars only for highlighting words\n- Keep tone friendly, polite, and food delivery app style"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        912,
+        -304
+      ],
+      "id": "fb806f8b-bdb2-4a6e-ae99-5ac124d7112a",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        304
+      ],
+      "id": "b0f93607-e74a-40fc-b613-cda6e4bc3e0c",
+      "name": "Simple Memory1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        []
+      ]
+    },
+    "Veg Menu": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orders": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dessert": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tea and coffee": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veg Momos": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veg Burger": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pizza": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "indian dinner menu": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6447cd9a-3f05-4dd0-894b-f4ac60c75cae",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "19cd10365b2371b52b1c515476c2fdf2520b5f7218e7aff99ce8913302aaa9e2"
+  },
+  "id": "vUuY4J9M3P6xuzf0",
+  "tags": []
+}
